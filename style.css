@@ -1,0 +1,941 @@
+
+/* ========================================
+   SNOW LEOPARD ATLAS
+   Optimized Main Stylesheet
+======================================== */
+
+
+/* =========================
+   1. CSS Variables
+========================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg-main: #15191D;
+    --bg-card: #20272D;
+    --bg-card-alt: #202B35;
+    --bg-hover: #26333C;
+    --bg-input: #15191D;
+    --bg-button: #303B44;
+
+    --text-main: #F5F7F8;
+    --text-secondary: #AEB8C0;
+    --text-muted: #C5D0D8;
+
+    --accent: #91BBD1;
+    --accent-hover: #B5D4E3;
+    --gold: #D6B779;
+    --gold-hover: #E7CFA0;
+
+    --border: #35434D;
+    --border-light: #526779;
+
+    --radius: 12px;
+    --transition: 0.3s ease;
+
+    --content-width: 1200px;
+}
+
+
+/* =========================
+   2. Reset & Base
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 6%;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+
+    background-color: var(--bg-main);
+    color: var(--text-main);
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+
+/* =========================
+   3. Typography
+========================= */
+
+h1 {
+    margin-bottom: 25px;
+
+    color: var(--text-main);
+    font-size: 42px;
+    line-height: 1.3;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+h2 {
+    margin: 35px 0 15px;
+
+    color: var(--accent);
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+h3 {
+    margin: 20px 0 10px;
+
+    color: var(--text-muted);
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+p {
+    margin-bottom: 18px;
+
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+
+/* =========================
+   4. Links & Focus
+========================= */
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:visited {
+    color: var(--gold);
+}
+
+a:hover {
+    color: var(--gold-hover);
+    text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   5. Lists
+========================= */
+
+ul,
+ol {
+    padding-left: 25px;
+    color: var(--text-secondary);
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   6. Header & Navigation
+========================= */
+
+header {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.top-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 20px auto;
+    padding: 15px 5%;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.home-link {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+.home-link:hover {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+
+/* Home Button */
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 25px 40px;
+    padding: 12px 24px;
+
+    color: var(--text-main);
+    background-color: rgba(145, 187, 209, 0.08);
+
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.home-button:hover {
+    background-color: var(--accent);
+    color: var(--bg-main);
+    transform: translateX(-4px);
+    text-decoration: none;
+}
+
+
+/* =========================
+   7. Theme Toggle
+========================= */
+
+.theme-toggle {
+    position: static;
+    padding: 10px 18px;
+
+    background-color: var(--bg-card);
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.theme-toggle:hover {
+    background-color: var(--accent);
+    color: var(--bg-main);
+    border-color: var(--accent);
+}
+
+
+/* =========================
+   8. Explore Section
+========================= */
+
+.explore-section {
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: 80px auto;
+    padding: 40px 25px;
+
+    text-align: center;
+}
+
+.explore-section h2 {
+    margin-bottom: 15px;
+
+    color: var(--text-main);
+    font-size: 32px;
+}
+
+.section-description {
+    margin-bottom: 40px;
+
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   9. Topic Cards
+========================= */
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    width: 100%;
+}
+
+.topic-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: 180px;
+    padding: 28px;
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    text-align: left;
+    text-decoration: none;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.topic-card h3 {
+    margin: 0 0 14px;
+
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.topic-card p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.topic-card:hover {
+    transform: translateY(-6px);
+
+    background-color: var(--bg-hover);
+    border-color: var(--accent);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+
+    text-decoration: none;
+}
+
+.topic-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   10. Appearance Overview
+========================= */
+
+.appearance-overview {
+    max-width: var(--content-width);
+
+    margin: 60px auto;
+    padding: 30px 20px;
+}
+
+.appearance-header {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.appearance-header h1 {
+    margin-bottom: 10px;
+
+    color: var(--accent);
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+.appearance-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+
+/* Statistics Cards */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 30px 15px;
+
+    background-color: var(--bg-card-alt);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+
+    text-align: center;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.stat-card h2 {
+    margin-bottom: 10px;
+
+    color: var(--accent);
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+
+/* Physical Details */
+
+.physical-details {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.physical-details h2 {
+    margin-bottom: 15px;
+
+    color: var(--accent);
+    font-size: 25px;
+}
+
+.physical-details p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   11. Habitat Range Map
+========================= */
+
+.range-map {
+    max-width: 800px;
+    margin: 30px auto;
+
+    text-align: center;
+}
+
+.range-map img {
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+}
+
+.range-map figcaption {
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.range-map figcaption strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.range-map figcaption p {
+    margin-bottom: 8px;
+}
+
+.range-map figcaption small {
+    color: var(--gold);
+}
+
+
+/* =========================
+   12. References
+========================= */
+
+#references {
+    max-width: var(--content-width);
+
+    margin: 50px auto 0;
+    padding: 25px;
+
+    background-color: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+}
+
+#references h2 {
+    margin: 0 0 15px;
+
+    color: var(--accent);
+    font-size: 24px;
+    text-align: left;
+}
+
+#references ul {
+    padding-left: 20px;
+}
+
+#references li {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+#references a {
+    color: var(--accent);
+}
+
+#references a:hover {
+    color: var(--text-main);
+}
+
+
+/* =========================
+   13. Snow Leopard Gallery
+========================= */
+
+.gallery-header {
+    max-width: 850px;
+
+    margin: 50px auto 40px;
+    padding: 0 20px;
+
+    text-align: center;
+}
+
+.gallery-header h1 {
+    margin-bottom: 20px;
+}
+
+.gallery-header p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: var(--content-width);
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.gallery-item {
+    margin: 0;
+    overflow: hidden;
+
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+}
+
+.gallery-item img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    margin: 0;
+
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-item figcaption {
+    padding: 15px;
+
+    color: var(--text-main);
+    font-size: 15px;
+    text-align: center;
+}
+
+
+/* =========================
+   14. Search Bar
+========================= */
+
+.search-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: min(420px, calc(100% - 30px));
+    padding: 12px;
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    background-color: var(--bg-input);
+    color: var(--text-main);
+
+    border: 1px solid var(--border-light);
+    border-radius: 7px;
+
+    font-size: 14px;
+}
+
+.search-container input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(145, 187, 209, 0.15);
+}
+
+.search-container input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-count {
+    min-width: 48px;
+
+    color: var(--accent);
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.search-container button {
+    padding: 8px 10px;
+
+    background-color: var(--bg-button);
+    color: var(--text-main);
+
+    border: 1px solid var(--border-light);
+    border-radius: 7px;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.search-container button:hover {
+    background-color: var(--accent);
+    color: var(--bg-main);
+}
+
+.search-container[hidden] {
+    display: none;
+}
+
+
+/* Search Highlights */
+
+.search-highlight {
+    padding: 1px 2px;
+
+    background-color: var(--accent);
+    color: var(--bg-main);
+
+    border-radius: 3px;
+}
+
+.search-highlight.current {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   15. Light Theme
+========================= */
+
+body.light-theme {
+    color-scheme: light;
+
+    --bg-main: #F5F7F8;
+    --bg-card: #FFFFFF;
+    --bg-card-alt: #FFFFFF;
+    --bg-hover: #EDF3F6;
+    --bg-input: #F5F7F8;
+    --bg-button: #E3EAF0;
+
+    --text-main: #20272D;
+    --text-secondary: #46545E;
+    --text-muted: #46545E;
+
+    --accent: #426F86;
+    --accent-hover: #31596E;
+    --gold: #80602B;
+    --gold-hover: #62491F;
+
+    --border: #C5D0D8;
+    --border-light: #C5D0D8;
+}
+
+
+/* =========================
+   16. Responsive Design
+========================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .topic-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Small Tablet */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 25px 4%;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .appearance-header h1 {
+        font-size: 30px;
+    }
+
+    .explore-section {
+        margin: 60px auto;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 20px 5%;
+    }
+
+    h1 {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .top-navigation {
+        gap: 12px;
+        padding: 12px 5%;
+    }
+
+    .home-link {
+        font-size: 15px;
+    }
+
+    .theme-toggle {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .explore-section {
+        margin: 50px auto;
+        padding: 30px 18px;
+    }
+
+    .explore-section h2 {
+        font-size: 26px;
+    }
+
+    .topic-grid,
+    .gallery-grid,
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-grid {
+        gap: 16px;
+    }
+
+    .topic-card {
+        min-height: 150px;
+        padding: 23px;
+    }
+
+    .gallery-grid {
+        gap: 18px;
+        padding: 10px;
+    }
+
+    .appearance-overview {
+        padding: 20px 10px;
+    }
+
+    .appearance-header h1 {
+        font-size: 27px;
+    }
+
+    .appearance-header p {
+        letter-spacing: 1px;
+    }
+
+    .search-container {
+        top: 10px;
+        right: 10px;
+
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .search-container button {
+        padding: 7px;
+    }
+
+    .home-button {
+        margin: 20px 10px;
+    }
+
+}
+
+
+/* =========================
+   17. Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+
+    .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main {
+        width: 90%;
+    }
+
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    main {
+        width: 94%;
+        padding: 10px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .theme-toggle {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+}
